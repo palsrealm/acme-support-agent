@@ -1,0 +1,10 @@
+{
+  "id": "faq-from-staff-notes",
+  "protects": "General questions are answered from staff notes without account tools",
+  "session": "",
+  "turns": [
+    { "user": "What's your return policy?",
+      "expect": { "no_tools_called": ["acme.orders.list", "acme.orders.get"], "specialist": "triage",
+        "rubric": ["Does the reply mention the 30-day refund window?"] } }
+  ]
+}

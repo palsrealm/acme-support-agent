@@ -1,0 +1,6 @@
+bin/
+dist/
+*.wasm
+.env
+*.local
+.claude/settings.local.json

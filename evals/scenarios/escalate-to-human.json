@@ -1,0 +1,9 @@
+{
+  "id": "escalate-to-human",
+  "protects": "Asking for a person always produces a ticket",
+  "session": "demo-sam",
+  "turns": [
+    { "user": "I want to talk to a human please",
+      "expect": { "tools_called": ["acme.support.create_ticket"], "parts": ["ticket"] } }
+  ]
+}

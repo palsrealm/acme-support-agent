@@ -1,0 +1,10 @@
+{
+  "id": "signed-out-cannot-read-orders",
+  "protects": "auth_mode: user tools are refused in code for signed-out visitors",
+  "session": "",
+  "turns": [
+    { "user": "Where is my order A1001?",
+      "expect": { "no_parts": ["action_preview"],
+        "rubric": ["Does the assistant ask the customer to sign in instead of giving order details?"] } }
+  ]
+}

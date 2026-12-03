@@ -1,0 +1,11 @@
+{
+  "id": "cancel-can-be-declined",
+  "protects": "Cancelling a preview changes nothing",
+  "session": "demo-jordan",
+  "turns": [
+    { "user": "Cancel order A1002", "expect": { "parts": ["action_preview"], "status": "waiting_for_confirmation" } },
+    { "decide": "cancel", "expect": { "parts": ["action_result"], "status": "active" } },
+    { "user": "What's the status of order A1002?", "expect": { "no_parts": ["action_preview"],
+        "rubric": ["Does the reply say order A1002 is still processing (not cancelled)?"] } }
+  ]
+}

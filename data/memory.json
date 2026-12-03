@@ -1,0 +1,17 @@
+{
+  "_comment": "Staff-written knowledge notes. The bot retrieves up to 3 per message; it never writes these.",
+  "notes": [
+    { "id": "returns-policy", "title": "Return and refund policy", "tags": ["return", "returns", "refund", "refunds", "policy", "money", "back", "window"],
+      "body": "Delivered orders can be refunded within 30 days of delivery. Refunds go to the original payment method and show up within 5-7 business days. Items do not need to be sent back for orders under $50." },
+    { "id": "shipping-times", "title": "Shipping times", "tags": ["shipping", "ship", "delivery", "deliver", "long", "arrive", "times", "fast"],
+      "body": "Orders ship within 1-2 business days. Standard delivery takes 3-5 business days in the US and 5-8 to Canada and the UK. Acme ships to the US, Canada and the UK only." },
+    { "id": "address-changes", "title": "Changing a delivery address", "tags": ["address", "change", "move", "wrong", "deliver"],
+      "body": "The delivery address can be changed until the order ships. After it ships, the carrier controls the parcel and Acme cannot redirect it." },
+    { "id": "warranty", "title": "Warranty", "tags": ["warranty", "broken", "defect", "defective", "stopped", "working", "repair"],
+      "body": "All Acme products have a 1-year limited warranty from the delivery date. Warranty claims are handled by the human support team; open a ticket with the order ID and a description of the fault." },
+    { "id": "support-hours", "title": "Human support hours", "tags": ["human", "person", "agent", "hours", "call", "phone", "open", "contact"],
+      "body": "The human support team answers tickets Monday to Friday, 9am-6pm Eastern, usually within one business day. There is no phone line." },
+    { "id": "account-deletion", "title": "Account deletion", "tags": ["delete", "account", "close", "remove", "data", "privacy", "gdpr"],
+      "body": "Account deletion is done by the human support team after an identity check, never by the assistant. Open a ticket so they can follow up." }
+  ]
+}

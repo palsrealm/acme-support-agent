@@ -1,0 +1,45 @@
+{
+  "_comment": "Fictional demo data. Dates are relative to server start so the demo behaves the same on any day.",
+  "customers": [
+    { "id": "cust_jordan", "name": "Jordan Rivera", "email": "jordan@example.com", "session": "demo-jordan" },
+    { "id": "cust_sam", "name": "Sam Okafor", "email": "sam@example.com", "session": "demo-sam" }
+  ],
+  "orders": [
+    {
+      "id": "A1001", "customer_id": "cust_jordan", "status": "delivered",
+      "placed_days_ago": 14, "shipped_days_ago": 12, "delivered_days_ago": 9,
+      "carrier": "ParcelPost", "tracking_number": "PP-48213377",
+      "items": [ { "sku": "HP-200", "name": "Acme Quiet Headphones", "qty": 1, "price": 129.00 } ],
+      "address": { "line1": "18 Harbor Lane", "city": "Portland", "region": "OR", "postal_code": "97201", "country": "US" }
+    },
+    {
+      "id": "A1002", "customer_id": "cust_jordan", "status": "processing",
+      "placed_days_ago": 1,
+      "items": [
+        { "sku": "KT-10", "name": "Acme Smart Kettle", "qty": 1, "price": 59.00 },
+        { "sku": "MG-02", "name": "Acme Travel Mug", "qty": 2, "price": 12.50 }
+      ],
+      "address": { "line1": "18 Harbor Lane", "city": "Portland", "region": "OR", "postal_code": "97201", "country": "US" }
+    },
+    {
+      "id": "A1003", "customer_id": "cust_jordan", "status": "shipped",
+      "placed_days_ago": 4, "shipped_days_ago": 2, "eta_days_from_now": 2,
+      "carrier": "ParcelPost", "tracking_number": "PP-48299120",
+      "items": [ { "sku": "LP-55", "name": "Acme Desk Lamp", "qty": 1, "price": 44.99 } ],
+      "address": { "line1": "18 Harbor Lane", "city": "Portland", "region": "OR", "postal_code": "97201", "country": "US" }
+    },
+    {
+      "id": "A2001", "customer_id": "cust_sam", "status": "delivered",
+      "placed_days_ago": 52, "shipped_days_ago": 50, "delivered_days_ago": 46,
+      "carrier": "NorthShip", "tracking_number": "NS-7781002",
+      "items": [ { "sku": "BP-30", "name": "Acme Commuter Backpack", "qty": 1, "price": 89.00 } ],
+      "address": { "line1": "301 King St W", "city": "Toronto", "region": "ON", "postal_code": "M5V 1J5", "country": "CA" }
+    },
+    {
+      "id": "A2002", "customer_id": "cust_sam", "status": "processing",
+      "placed_days_ago": 0,
+      "items": [ { "sku": "CH-01", "name": "Acme Wireless Charger", "qty": 1, "price": 34.00 } ],
+      "address": { "line1": "301 King St W", "city": "Toronto", "region": "ON", "postal_code": "M5V 1J5", "country": "CA" }
+    }
+  ]
+}

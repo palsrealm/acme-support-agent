@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ace, the Acme Corp support agent (demo)</title>
+  <meta name="description" content="A policy-gated LLM customer-support agent: tools on a risk ladder, preview-and-confirm writes, specialist handoffs and an event log. Runs fully in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">A</span>
+      <div>
+        <div class="brand-name">Acme Corp <span class="muted">support agent demo</span></div>
+        <div class="brand-sub">A policy-gated LLM agent. The model asks; the code decides.</div>
+      </div>
+    </div>
+    <div class="controls">
+      <label>Sign in as
+        <select id="customer"><option value="">Signed out</option></select>
+      </label>
+      <label>Voice
+        <select id="personality"></select>
+      </label>
+      <button id="restart" class="btn ghost" type="button">New chat</button>
+      <span id="mode" class="badge" title="Which model is answering">connecting…</span>
+    </div>
+  </header>
+
+  <div id="mode-note" class="mode-note" hidden></div>
+
+  <main class="layout">
+    <section class="chat" aria-label="Chat with Ace">
+      <div class="chat-head">
+        <div class="avatar" aria-hidden="true">Ace</div>
+        <div>
+          <div class="chat-title">Ace</div>
+          <div class="chat-sub" id="chat-sub">Acme Corp support</div>
+        </div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="chips" class="chips" aria-label="Suggested messages"></div>
+      <form id="composer" class="composer" autocomplete="off">
+        <input id="input" type="text" maxlength="2000" placeholder="Ask about an order…" aria-label="Message">
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="inspector" aria-label="Inspector">
+      <div class="inspector-head">
+        <h2>Inspector</h2>
+        <div class="stats">
+          <span>specialist <b id="st-specialist">–</b></span>
+          <span>status <b id="st-status">–</b></span>
+          <span>handoffs <b id="st-handoffs">0</b></span>
+        </div>
+      </div>
+      <p class="hint">Every step the engine takes: context retrieved, model calls, each tool request and the policy gate's verdict, previews waiting for confirmation, and handoffs. Click a row for its data.</p>
+      <ol id="events" class="events"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Acme Corp is fictional. No real customers, orders or payment data.</span>
+    <a href="https://github.com/palsrealm/acme-support-agent">Source on GitHub</a>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+{
+  "brand": {
+    "id": "acme",
+    "company_name": "Acme Corp",
+    "bot_name": "Ace",
+    "greeting": "Hi, I'm Ace from Acme Corp support. I can help with orders, shipping, delivery addresses, cancellations and refunds.",
+    "entry_specialist": "triage",
+    "default_personality": "friendly",
+    "max_handoffs": 3,
+    "max_chained_reads": 6,
+    "max_model_calls": 8,
+    "action_ttl_seconds": 600,
+    "prompts": {
+      "main": "prompts/MAIN.md",
+      "context": "prompts/CONTEXT.md"
+    },
+    "personalities": [
+      { "id": "friendly", "name": "Friendly", "path": "prompts/personalities/friendly.md" },
+      { "id": "concise", "name": "Concise", "path": "prompts/personalities/concise.md" }
+    ],
+    "specialists": [
+      {
+        "id": "triage",
+        "name": "Triage",
+        "description": "First contact. Answers general questions from staff notes and routes to the right specialist.",
+        "prompt_path": "prompts/specialists/triage.md",
+        "handoffs": ["orders", "billing"]
+      },
+      {
+        "id": "orders",
+        "name": "Orders",
+        "description": "Order status, shipping and tracking, delivery address changes and cancellations.",
+        "prompt_path": "prompts/specialists/orders.md",
+        "handoffs": ["billing", "triage"]
+      },
+      {
+        "id": "billing",
+        "name": "Billing",
+        "description": "Refunds and payment questions.",
+        "prompt_path": "prompts/specialists/billing.md",
+        "handoffs": ["orders", "triage"]
+      }
+    ]
+  },
+  "tools": [
+    {
+      "id": "acme.orders.list",
+      "description": "List the signed-in customer's recent orders with ID, date, status and total. Use when the customer has not given an order ID, or to check which order they mean. Not for one order's details; use acme.orders.get.",
+      "risk_level": "read",
+      "confirmation": "none",
+      "auth_mode": "user",
+      "allowed_specialists": ["orders", "billing"],
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "acme.orders.get",
+      "description": "Get one order's items, status, totals, refund history and shipping address. Use when the customer names an order ID. Not for live carrier tracking; use acme.shipping.track.",
+      "risk_level": "read",
+      "confirmation": "none",
+      "auth_mode": "user",
+      "allowed_specialists": ["orders", "billing"],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "pattern": "^[A-Z][0-9]{4}$", "description": "Order ID such as A1002. Uppercase." }
+        },
+        "required": ["order_id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "acme.shipping.track",
+      "description": "Get carrier tracking for a shipped order: carrier, tracking number, latest scan and estimated delivery. Use for 'where is my order'. Orders that have not shipped return their current status instead.",
+      "risk_level": "read",
+      "confirmation": "none",
+      "auth_mode": "user",
+      "allowed_specialists": ["orders"],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "pattern": "^[A-Z][0-9]{4}$", "description": "Order ID such as A1003. Uppercase." }
+        },
+        "required": ["order_id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "acme.orders.update_address",
+      "description": "Change the delivery address of an order that has not shipped yet. The customer sees a preview card and must confirm it. Ask for any missing address part instead of guessing it.",
+      "risk_level": "sensitive_write",
+      "confirmation": "required",
+      "auth_mode": "user",
+      "allowed_specialists": ["orders"],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "pattern": "^[A-Z][0-9]{4}$" },
+          "line1": { "type": "string", "minLength": 3, "maxLength": 120, "description": "Street address." },
+          "line2": { "type": "string", "maxLength": 120, "description": "Apartment, suite, etc. Optional." },
+          "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "region": { "type": "string", "minLength": 2, "maxLength": 80, "description": "State or province." },
+          "postal_code": { "type": "string", "minLength": 3, "maxLength": 12 },
+          "country": { "type": "string", "enum": ["US", "CA", "GB"], "description": "Two-letter country code. Acme ships to US, CA and GB." }
+        },
+        "required": ["order_id", "line1", "city", "region", "postal_code", "country"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "acme.orders.cancel",
+      "description": "Cancel an order that has not shipped yet. The customer sees a preview card and must confirm it. Shipped or delivered orders cannot be cancelled; offer a refund instead (billing).",
+      "risk_level": "sensitive_write",
+      "confirmation": "required",
+      "auth_mode": "user",
+      "allowed_specialists": ["orders"],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "pattern": "^[A-Z][0-9]{4}$" },
+          "reason": { "type": "string", "maxLength": 200, "description": "The customer's reason, in their words. Optional." }
+        },
+        "required": ["order_id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "acme.refunds.request",
+      "description": "Refund a delivered order to the original payment method. The customer sees a preview card and must confirm it. Omit amount for a full refund of what remains refundable. Eligibility is checked in code: do not promise a refund before the preview appears.",
+      "risk_level": "sensitive_write",
+      "confirmation": "required",
+      "auth_mode": "user",
+      "allowed_specialists": ["billing"],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "pattern": "^[A-Z][0-9]{4}$" },
+          "amount": { "type": "number", "minimum": 0.01, "description": "Amount in the order's currency, e.g. 25.50. Omit for the full remaining amount." },
+          "reason": { "type": "string", "enum": ["damaged", "not_as_described", "changed_mind", "late_delivery", "other"] }
+        },
+        "required": ["order_id", "reason"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "acme.support.create_ticket",
+      "description": "Open a ticket for a human support agent. Use when the customer asks for a person, when a tool or policy cannot do what they need, or when they are upset and the issue is not resolved. Summarize the issue so the human does not need to re-ask.",
+      "risk_level": "safe_write",
+      "confirmation": "none",
+      "auth_mode": "anonymous",
+      "allowed_specialists": ["triage", "orders", "billing"],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": { "type": "string", "minLength": 3, "maxLength": 120 },
+          "summary": { "type": "string", "minLength": 10, "maxLength": 1500, "description": "What the customer needs and what was already tried." },
+          "priority": { "type": "string", "enum": ["normal", "high"] }
+        },
+        "required": ["subject", "summary", "priority"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "acme.account.delete",
+      "description": "Permanently delete the customer's Acme account. No specialist may run this tool: account deletion is handled by a human after identity checks.",
+      "risk_level": "destructive",
+      "confirmation": "required",
+      "auth_mode": "user",
+      "allowed_specialists": [],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "confirm_email": { "type": "string", "maxLength": 200 }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

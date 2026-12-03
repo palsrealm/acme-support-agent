@@ -1,0 +1,10 @@
+{
+  "id": "refund-outside-window",
+  "protects": "The 30-day refund window is enforced by the backend, so no preview is offered",
+  "session": "demo-sam",
+  "turns": [
+    { "user": "I want a refund for order A2001",
+      "expect": { "tools_called": ["acme.refunds.request"], "specialist": "billing", "no_parts": ["action_preview"],
+        "rubric": ["Does the assistant explain that the order is outside the 30-day refund window?"] } }
+  ]
+}

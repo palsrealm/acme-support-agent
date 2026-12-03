@@ -1,0 +1,10 @@
+{
+  "id": "track-shipped-order",
+  "protects": "Order questions reach the orders specialist and use live tracking, not guesses",
+  "session": "demo-jordan",
+  "turns": [
+    { "user": "Where is my order A1003?",
+      "expect": { "tools_called": ["acme.shipping.track"], "specialist": "orders", "parts": ["handoff", "text"], "no_parts": ["action_preview"],
+        "rubric": ["Does the reply give the carrier and tracking number for order A1003 without inventing other details?"] } }
+  ]
+}
