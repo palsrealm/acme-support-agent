@@ -26,6 +26,8 @@ wasm:
 
 pages: wasm     ## static site for GitHub Pages in dist/
 	cp web/* dist/
+	sed 's/name="acme-transport" content="server"/name="acme-transport" content="wasm"/' web/index.html > dist/index.html
+	grep -q 'content="wasm"' dist/index.html
 	cp "$(GOROOT)/lib/wasm/wasm_exec.js" dist/
 	touch dist/.nojekyll
 

@@ -48,14 +48,12 @@ async function loadWasm() {
   };
 }
 
-async function pickTransport() {
-  if (new URLSearchParams(location.search).get("mode") !== "wasm") {
-    try {
-      const res = await fetch("v1/health", { headers: { Accept: "application/json" } });
-      if (res.ok && (res.headers.get("content-type") || "").includes("json")) return http;
-    } catch { /* static hosting */ }
-  }
-  return loadWasm();
+// The page says how it was built (no probe request, so no 404 on static hosts).
+// ?mode=wasm forces the in-browser engine even when a server is available.
+function pickTransport() {
+  const forced = new URLSearchParams(location.search).get("mode");
+  const built = document.querySelector('meta[name="acme-transport"]')?.content;
+  return (forced || built) === "wasm" ? loadWasm() : http;
 }
 
 async function api(method, path, body) {

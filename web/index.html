@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ace, the Acme Corp support agent (demo)</title>
   <meta name="description" content="A policy-gated LLM customer-support agent: tools on a risk ladder, preview-and-confirm writes, specialist handoffs and an event log. Runs fully in your browser.">
+  <!-- "server" talks to cmd/acme-agent; `make pages` rewrites it to "wasm" for static hosting -->
+  <meta name="acme-transport" content="server">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
